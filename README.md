@@ -1,0 +1,38 @@
+# Portfolio 0xt4i
+
+Portfolio của Tai Huu Nguyen, DevOps Engineer. Trang giới thiệu kinh nghiệm, dự án và nghiên cứu, với [Certification Hub](https://0xt4i.github.io/certification-hub/) là dự án nổi bật.
+
+## Chạy trên máy
+
+Dùng Node.js 24 và npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Mở [http://localhost:5173/](http://localhost:5173/).
+
+## Kiểm tra bản build
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+Bản build nằm trong `dist/`. Mở [http://localhost:4173/](http://localhost:4173/) để kiểm tra bản build. Trên desktop, dùng Tab và Enter để kiểm tra liên kết bỏ qua điều hướng, các mục điều hướng và nút mở Hub. Trên mobile, kiểm tra các liên kết tương tự bằng thao tác chạm.
+
+## Xuất bản lên GitHub Pages
+
+1. Trong repo `0xt4i/0xt4i.github.io`, mở **Settings → Pages** và chọn **GitHub Actions** ở mục **Build and deployment → Source**.
+2. Đẩy các thay đổi lên nhánh `main` hoặc chạy workflow **Publish portfolio to GitHub Pages** từ tab **Actions** trên nhánh `main`.
+3. Khi workflow hoàn tất, mở [portfolio trên GitHub Pages](https://0xt4i.github.io/).
+
+Vite dùng `base: '/'`. Workflow cài từ lockfile, build và xuất bản thư mục `dist/`.
+
+## Nội dung và hình ảnh
+
+Thông tin hồ sơ lấy từ `CV_TaiHuuNguyen.pdf`. Bản PDF gốc được lưu riêng ngoài repo này. Ảnh phòng máy do ImageGen tạo cho trang này. Trang lấy ý tưởng về cách dùng chuyển động nhẹ để dẫn vào nội dung từ [portfolio của Moncy Yohannan](https://github.com/MoncyDev/Portfolio-Website).
+
+Phông Manrope dùng giấy phép [SIL Open Font License 1.1](public/manrope-OFL.txt).
