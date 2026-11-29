@@ -2,6 +2,8 @@
 
 Portfolio của Tai Huu Nguyen, DevOps Engineer. Trang giới thiệu kinh nghiệm, dự án và nghiên cứu, với [Certification Hub](https://0xt4i.github.io/certification-hub/) là dự án nổi bật.
 
+Giao diện mặc định dùng tiếng Anh. Nút EN / VI trên thanh điều hướng chuyển ngôn ngữ và lưu lựa chọn trong trình duyệt.
+
 ## Chạy trên máy
 
 Dùng Node.js 24 và npm.

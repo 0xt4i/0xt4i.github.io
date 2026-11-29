@@ -12,6 +12,7 @@ import { createServerModel } from './createServerModel'
 export interface HeroScene {
   rotate: (direction: -1 | 1) => void
   reset: () => void
+  refreshLayout: () => void
   dispose: () => void
 }
 
@@ -162,6 +163,9 @@ export function createHeroScene(
     reset() {
       const nearestTurn = Math.round((angle.yaw - 0.12) / (Math.PI * 2)) * Math.PI * 2
       tweenRotation(0.12 + nearestTurn, 0)
+    },
+    refreshLayout() {
+      cameraTravel.scrollTrigger?.refresh()
     },
     dispose() {
       resizeObserver.disconnect()

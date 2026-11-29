@@ -1,7 +1,8 @@
+import type { HeroVisualCopy } from './portfolioCopy'
 import { useEffect, useRef, useState } from 'react'
 import type { HeroScene } from './hero/createHeroScene'
 
-export default function HeroVisual() {
+export default function HeroVisual({ copy }: { copy: HeroVisualCopy }) {
   const renderHost = useRef<HTMLDivElement>(null)
   const [controls, setControls] = useState<HeroScene | null>(null)
 
@@ -62,6 +63,10 @@ export default function HeroVisual() {
     }
   }, [])
 
+  useEffect(() => {
+    controls?.refreshLayout()
+  }, [controls, copy])
+
   return (
     <figure className="hero-figure">
       <div className="hero-stage" data-interactive={Boolean(controls)}>
@@ -77,16 +82,16 @@ export default function HeroVisual() {
         />
         <div className="hero-render" ref={renderHost} aria-hidden="true" />
         {controls && (
-          <div className="hero-controls" role="group" aria-label="Xoay mô hình cụm máy chủ 3D">
-            <button type="button" aria-label="Xoay trái" onClick={() => controls.rotate(-1)}><span aria-hidden="true">‹</span></button>
-            <button type="button" aria-label="Xoay phải" onClick={() => controls.rotate(1)}><span aria-hidden="true">›</span></button>
-            <button type="button" aria-label="Đặt lại góc nhìn" onClick={controls.reset}><span aria-hidden="true">↺</span></button>
+          <div className="hero-controls" role="group" aria-label={copy.controls}>
+            <button type="button" aria-label={copy.left} onClick={() => controls.rotate(-1)}><span aria-hidden="true">‹</span></button>
+            <button type="button" aria-label={copy.right} onClick={() => controls.rotate(1)}><span aria-hidden="true">›</span></button>
+            <button type="button" aria-label={copy.reset} onClick={controls.reset}><span aria-hidden="true">↺</span></button>
           </div>
         )}
       </div>
       <figcaption>
-        <span className="figure-location">TP. Hồ Chí Minh, Việt Nam</span>
-        {controls ? <span>Kéo để xoay</span> : <span lang="en">Cloud / CI/CD</span>}
+        <span className="figure-location">{copy.location}</span>
+        {controls ? <span>{copy.drag}</span> : <span lang="en">Cloud / CI/CD</span>}
       </figcaption>
     </figure>
   )
