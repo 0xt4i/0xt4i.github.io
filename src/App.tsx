@@ -1,3 +1,4 @@
+import HeroVisual from './HeroVisual'
 import './App.css'
 
 const hubUrl = 'https://0xt4i.github.io/certification-hub/'
@@ -49,21 +50,7 @@ function App() {
             </div>
           </div>
 
-          <figure className="hero-figure">
-            <img
-              src={`${import.meta.env.BASE_URL}server-aisle.webp`}
-              srcSet={`${import.meta.env.BASE_URL}server-aisle-480.webp 480w, ${import.meta.env.BASE_URL}server-aisle.webp 880w`}
-              sizes="(max-width: 44rem) 90vw, (max-width: 90rem) 42vw, 36rem"
-              width={880}
-              height={1100}
-              alt=""
-              fetchPriority="high"
-            />
-            <figcaption>
-              <span className="figure-location">TP. Hồ Chí Minh, Việt Nam</span>
-              <span lang="en">Cloud / CI/CD</span>
-            </figcaption>
-          </figure>
+          <HeroVisual />
         </section>
 
         <section className="projects section-spacing page-width" id="du-an" aria-labelledby="projects-title" tabIndex={-1}>

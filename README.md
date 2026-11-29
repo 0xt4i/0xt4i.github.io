@@ -23,6 +23,12 @@ npm run preview
 
 Bản build nằm trong `dist/`. Mở [http://localhost:4173/](http://localhost:4173/) để kiểm tra bản build. Trên desktop, dùng Tab và Enter để kiểm tra liên kết bỏ qua điều hướng, các mục điều hướng và nút mở Hub. Trên mobile, kiểm tra các liên kết tương tự bằng thao tác chạm.
 
+## Cảnh 3D đầu trang
+
+Kéo mô hình cụm máy chủ để xoay, hoặc dùng các nút xoay và đặt lại góc nhìn bằng bàn phím. Khi cuộn về mục Dự án, GSAP ScrollTrigger dịch chuyển camera theo tiến độ cuộn. Trên điện thoại, cảnh dùng độ phân giải thấp hơn và giảm biên độ camera. Cảnh được tải riêng sau nội dung, chỉ vẽ lại khi cần, và dùng ảnh WebP nếu WebGL 2 không khả dụng hoặc bật giảm chuyển động.
+
+Mô hình, vật liệu và texture của cảnh được tạo bằng mã trong `src/hero/`.
+
 ## Xuất bản lên GitHub Pages
 
 1. Trong repo `0xt4i/0xt4i.github.io`, mở **Settings → Pages** và chọn **GitHub Actions** ở mục **Build and deployment → Source**.
