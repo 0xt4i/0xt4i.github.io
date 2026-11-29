@@ -1,19 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+// https://vitejs.dev/config/
 export default defineConfig({
   base: "/",
   plugins: [react()],
-  build: {
-    rolldownOptions: {
-      output: {
-        codeSplitting: {
-          groups: [
-            { name: "three-core", test: /[\\/]three[\\/]build[\\/]three\.core\.js$/ },
-            { name: "gsap", test: /[\\/]gsap[\\/]/ },
-          ],
-        },
-      },
-    },
-  },
 });
